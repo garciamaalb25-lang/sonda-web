@@ -15,21 +15,21 @@ export class UserModal implements OnInit {
   userSaved = output<User>();
 
   userForm = new FormGroup({
-    username: new FormControl(''),
+    name: new FormControl(''),
     email: new FormControl(''),
-    experienceLevel: new FormControl(''),
-    role: new FormControl(''),
-    status: new FormControl(''),
+    password: new FormControl(''),
+    role: new FormControl('user'),
   });
 
   ngOnInit(): void {
     if (this.user) {
-      this.userForm.patchValue(this.user);
+      this.userForm.patchValue({ ...this.user, password: '' });
     }
   }
 
   formSubmit() {
-    this.userSaved.emit({ ...this.user, ...this.userForm.value } as User);
+    const { password, ...userData } = this.userForm.value;
+    this.userSaved.emit({ ...this.user, ...userData, ...(password ? { password } : {}) } as User);
     this.activeModal.close();
   }
 }

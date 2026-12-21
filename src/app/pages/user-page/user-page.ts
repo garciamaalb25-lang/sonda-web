@@ -1,4 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { User } from '../../interfaces/user-list-response';
 import { UserService } from '../../services/user-service';
@@ -12,21 +13,31 @@ import { ConfirmDeleteModal } from '../../shared/confirm-delete-modal/confirm-de
   styleUrl: './user-page.css',
   templateUrl: './user-page.html',
 })
-export class UserPage {
+export class UserPage implements OnInit {
   userService = inject(UserService);
   private modalService = inject(NgbModal);
 
-  userList = signal<User[]>([
-    { id: 1, username: 'pescador_huelva', email: 'pescador@sonda.es', experienceLevel: 'AVANZADO', role: 'USER', status: 'ACTIVO', createdAt: '2026-09-12' },
-    { id: 2, username: 'apnea_cadiz', email: 'apnea@sonda.es', experienceLevel: 'INTERMEDIO', role: 'USER', status: 'ACTIVO', createdAt: '2026-10-03' },
-    { id: 3, username: 'admin', email: 'admin@sonda.es', experienceLevel: 'EXPERTO', role: 'ADMIN', status: 'ACTIVO', createdAt: '2026-08-01' },
-  ]);
+  userList = signal<User[]>([]);
+  errorMessage = signal('');
+
+  ngOnInit(): void {
+    this.loadList();
+  }
+
+  loadList() {
+    this.userService.getAll().subscribe({
+      next: (response) => this.userList.set(response.data),
+      error: (error: HttpErrorResponse) => this.showError(error),
+    });
+  }
 
   openAddModal() {
     const modalRef = this.modalService.open(UserModal);
     modalRef.componentInstance.userSaved.subscribe((newUser: User) => {
-      newUser.id = Date.now();
-      this.userList.set([...this.userList(), newUser]);
+      this.userService.create(newUser).subscribe({
+        next: () => this.loadList(),
+        error: (error: HttpErrorResponse) => this.showError(error),
+      });
     });
   }
 
@@ -34,17 +45,27 @@ export class UserPage {
     const modalRef = this.modalService.open(UserModal);
     modalRef.componentInstance.user = user;
     modalRef.componentInstance.userSaved.subscribe((editedUser: User) => {
-      this.userList.set(this.userList().map(item => item.id === editedUser.id ? editedUser : item));
+      this.userService.update(editedUser.id, editedUser).subscribe({
+        next: () => this.loadList(),
+        error: (error: HttpErrorResponse) => this.showError(error),
+      });
     });
   }
 
   openDeleteModal(user: User) {
     const modalRef = this.modalService.open(ConfirmDeleteModal);
-    modalRef.componentInstance.itemName = user.username;
+    modalRef.componentInstance.itemName = user.name;
     modalRef.componentInstance.confirmDelete.subscribe((confirmed: boolean) => {
       if (confirmed) {
-        this.userList.set(this.userList().filter(item => item.id !== user.id));
+        this.userService.delete(user.id).subscribe({
+          next: () => this.loadList(),
+          error: (error: HttpErrorResponse) => this.showError(error),
+        });
       }
     });
+  }
+
+  private showError(error: HttpErrorResponse) {
+    this.errorMessage.set(error.error?.message ?? 'No se pudo completar la operación.');
   }
 }
