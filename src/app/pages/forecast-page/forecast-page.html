@@ -1,4 +1,7 @@
 <h1>Previsiones</h1>
+@if(errorMessage()) {
+<div class="alert alert-danger">{{errorMessage()}}</div>
+}
 <button type="button" class="btn btn-primary mb-3" (click)="openAddModal()">Añadir previsión</button>
 
 <div class="row">

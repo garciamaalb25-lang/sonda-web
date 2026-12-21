@@ -1,4 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Forecast } from '../../interfaces/forecast-list-response';
 import { ForecastService } from '../../services/forecast-service';
@@ -12,20 +13,31 @@ import { ConfirmDeleteModal } from '../../shared/confirm-delete-modal/confirm-de
   styleUrl: './forecast-page.css',
   templateUrl: './forecast-page.html',
 })
-export class ForecastPage {
+export class ForecastPage implements OnInit {
   forecastService = inject(ForecastService);
   private modalService = inject(NgbModal);
 
-  forecastList = signal<Forecast[]>([
-    { id: 1, zoneId: 1, zoneName: 'Tarifa', date: '2026-11-20', visibility: 12, visibilityLevel: 'BUENA', windSpeed: 15, windDirection: 'PONIENTE', suitable: true },
-    { id: 2, zoneId: 2, zoneName: 'Cabo de Gata', date: '2026-11-20', visibility: 4, visibilityLevel: 'MALA', windSpeed: 40, windDirection: 'LEVANTE', suitable: false },
-  ]);
+  forecastList = signal<Forecast[]>([]);
+  errorMessage = signal('');
+
+  ngOnInit(): void {
+    this.loadList();
+  }
+
+  loadList() {
+    this.forecastService.getAll().subscribe({
+      next: (response) => this.forecastList.set(response.data),
+      error: (error: HttpErrorResponse) => this.showError(error),
+    });
+  }
 
   openAddModal() {
     const modalRef = this.modalService.open(ForecastModal);
     modalRef.componentInstance.forecastSaved.subscribe((newForecast: Forecast) => {
-      newForecast.id = Date.now();
-      this.forecastList.set([...this.forecastList(), newForecast]);
+      this.forecastService.create(newForecast).subscribe({
+        next: () => this.loadList(),
+        error: (error: HttpErrorResponse) => this.showError(error),
+      });
     });
   }
 
@@ -33,17 +45,27 @@ export class ForecastPage {
     const modalRef = this.modalService.open(ForecastModal);
     modalRef.componentInstance.forecast = forecast;
     modalRef.componentInstance.forecastSaved.subscribe((editedForecast: Forecast) => {
-      this.forecastList.set(this.forecastList().map(item => item.id === editedForecast.id ? editedForecast : item));
+      this.forecastService.update(editedForecast.id, editedForecast).subscribe({
+        next: () => this.loadList(),
+        error: (error: HttpErrorResponse) => this.showError(error),
+      });
     });
   }
 
   openDeleteModal(forecast: Forecast) {
     const modalRef = this.modalService.open(ConfirmDeleteModal);
-    modalRef.componentInstance.itemName = forecast.zoneName;
+    modalRef.componentInstance.itemName = `${forecast.zone?.name ?? 'Previsión'} ${forecast.date.slice(0, 10)}`;
     modalRef.componentInstance.confirmDelete.subscribe((confirmed: boolean) => {
       if (confirmed) {
-        this.forecastList.set(this.forecastList().filter(item => item.id !== forecast.id));
+        this.forecastService.delete(forecast.id).subscribe({
+          next: () => this.loadList(),
+          error: (error: HttpErrorResponse) => this.showError(error),
+        });
       }
     });
+  }
+
+  private showError(error: HttpErrorResponse) {
+    this.errorMessage.set(error.error?.message ?? 'No se pudo completar la operación.');
   }
 }
