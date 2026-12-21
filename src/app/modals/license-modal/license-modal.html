@@ -5,8 +5,8 @@
 <form [formGroup]="licenseForm">
     <div class="modal-body">
         <div class="mb-3">
-            <label for="license-userId" class="form-label">ID de usuario</label>
-            <input type="number" class="form-control" id="license-userId" formControlName="userId">
+            <label for="license-user_id" class="form-label">ID de usuario</label>
+            <input type="number" class="form-control" id="license-user_id" formControlName="user_id">
         </div>
         <div class="mb-3">
             <label for="license-number" class="form-label">Número</label>
@@ -21,12 +21,12 @@
             <input type="text" class="form-control" id="license-region" formControlName="region">
         </div>
         <div class="mb-3">
-            <label for="license-issueDate" class="form-label">Fecha de expedición</label>
-            <input type="date" class="form-control" id="license-issueDate" formControlName="issueDate">
+            <label for="license-issue_date" class="form-label">Fecha de expedición</label>
+            <input type="date" class="form-control" id="license-issue_date" formControlName="issue_date">
         </div>
         <div class="mb-3">
-            <label for="license-expirationDate" class="form-label">Fecha de caducidad</label>
-            <input type="date" class="form-control" id="license-expirationDate" formControlName="expirationDate">
+            <label for="license-expiration_date" class="form-label">Fecha de caducidad</label>
+            <input type="date" class="form-control" id="license-expiration_date" formControlName="expiration_date">
         </div>
         <div class="mb-3 form-check">
             <input type="checkbox" class="form-check-input" id="license-valid" formControlName="valid">
