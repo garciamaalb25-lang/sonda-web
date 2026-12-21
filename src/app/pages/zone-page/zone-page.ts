@@ -1,4 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Zone } from '../../interfaces/zone-list-response';
 import { ZoneService } from '../../services/zone-service';
@@ -12,21 +13,31 @@ import { ConfirmDeleteModal } from '../../shared/confirm-delete-modal/confirm-de
   styleUrl: './zone-page.css',
   templateUrl: './zone-page.html',
 })
-export class ZonePage {
+export class ZonePage implements OnInit {
   zoneService = inject(ZoneService);
   private modalService = inject(NgbModal);
 
-  zoneList = signal<Zone[]>([
-    { id: 1, name: 'Tarifa', province: 'Cádiz', latitude: 36.01, longitude: -5.6 },
-    { id: 2, name: 'Cabo de Gata', province: 'Almería', latitude: 36.72, longitude: -2.19 },
-    { id: 3, name: 'Mazagón', province: 'Huelva', latitude: 37.13, longitude: -6.83 },
-  ]);
+  zoneList = signal<Zone[]>([]);
+  errorMessage = signal('');
+
+  ngOnInit(): void {
+    this.loadList();
+  }
+
+  loadList() {
+    this.zoneService.getAll().subscribe({
+      next: (response) => this.zoneList.set(response.data),
+      error: (error: HttpErrorResponse) => this.showError(error),
+    });
+  }
 
   openAddModal() {
     const modalRef = this.modalService.open(ZoneModal);
     modalRef.componentInstance.zoneSaved.subscribe((newZone: Zone) => {
-      newZone.id = Date.now();
-      this.zoneList.set([...this.zoneList(), newZone]);
+      this.zoneService.create(newZone).subscribe({
+        next: () => this.loadList(),
+        error: (error: HttpErrorResponse) => this.showError(error),
+      });
     });
   }
 
@@ -34,7 +45,10 @@ export class ZonePage {
     const modalRef = this.modalService.open(ZoneModal);
     modalRef.componentInstance.zone = zone;
     modalRef.componentInstance.zoneSaved.subscribe((editedZone: Zone) => {
-      this.zoneList.set(this.zoneList().map(item => item.id === editedZone.id ? editedZone : item));
+      this.zoneService.update(editedZone.id, editedZone).subscribe({
+        next: () => this.loadList(),
+        error: (error: HttpErrorResponse) => this.showError(error),
+      });
     });
   }
 
@@ -43,8 +57,15 @@ export class ZonePage {
     modalRef.componentInstance.itemName = zone.name;
     modalRef.componentInstance.confirmDelete.subscribe((confirmed: boolean) => {
       if (confirmed) {
-        this.zoneList.set(this.zoneList().filter(item => item.id !== zone.id));
+        this.zoneService.delete(zone.id).subscribe({
+          next: () => this.loadList(),
+          error: (error: HttpErrorResponse) => this.showError(error),
+        });
       }
     });
+  }
+
+  private showError(error: HttpErrorResponse) {
+    this.errorMessage.set(error.error?.message ?? 'No se pudo completar la operación.');
   }
 }
