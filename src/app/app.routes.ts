@@ -7,17 +7,20 @@ import { SeaReportPage } from './pages/sea-report-page/sea-report-page';
 import { SpotPage } from './pages/spot-page/spot-page';
 import { MeetupPage } from './pages/meetup-page/meetup-page';
 import { AdPage } from './pages/ad-page/ad-page';
+import { LoginPage } from './pages/login-page/login-page';
+import { authGuard } from './guards/auth.guard';
 import { NotFoundPage } from './pages/not-found-page/not-found-page';
 
 export const routes: Routes = [
-    {path: 'users', component: UserPage},
-    {path: 'licenses', component: LicensePage},
-    {path: 'zones', component: ZonePage},
-    {path: 'forecasts', component: ForecastPage},
-    {path: 'sea-reports', component: SeaReportPage},
-    {path: 'spots', component: SpotPage},
-    {path: 'meetups', component: MeetupPage},
-    {path: 'ads', component: AdPage},
+    {path: 'login', component: LoginPage},
+    {path: 'users', canActivate: [authGuard], component: UserPage},
+    {path: 'licenses', canActivate: [authGuard], component: LicensePage},
+    {path: 'zones', canActivate: [authGuard], component: ZonePage},
+    {path: 'forecasts', canActivate: [authGuard], component: ForecastPage},
+    {path: 'sea-reports', canActivate: [authGuard], component: SeaReportPage},
+    {path: 'spots', canActivate: [authGuard], component: SpotPage},
+    {path: 'meetups', canActivate: [authGuard], component: MeetupPage},
+    {path: 'ads', canActivate: [authGuard], component: AdPage},
     {path: '', pathMatch: 'full', redirectTo: '/users'},
     {path: '**', component: NotFoundPage},
 ];
