@@ -1,16 +1,18 @@
 export interface LicenseListResponse {
-  count: number
-  page: number
-  results: License[]
+  data: License[]
+}
+
+export interface LicenseResponse {
+  data: License
 }
 
 export interface License {
   id: number
-  userId: number
+  user_id: number
   number: string
   type: string
   region: string
-  issueDate: string
-  expirationDate: string
+  issue_date: string
+  expiration_date: string
   valid: boolean
 }

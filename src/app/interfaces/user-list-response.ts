@@ -1,15 +1,13 @@
 export interface UserListResponse {
-  count: number
-  page: number
-  results: User[]
+  data: User[]
 }
 
 export interface User {
   id: number
-  username: string
+  name: string
   email: string
-  experienceLevel: string
   role: string
-  status: string
-  createdAt: string
+  password?: string
+  created_at: string
+  updated_at: string
 }

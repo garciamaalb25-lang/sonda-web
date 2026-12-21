@@ -1,7 +1,9 @@
 export interface ZoneListResponse {
-  count: number
-  page: number
-  results: Zone[]
+  data: Zone[]
+}
+
+export interface ZoneResponse {
+  data: Zone
 }
 
 export interface Zone {

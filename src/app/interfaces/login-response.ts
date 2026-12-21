@@ -1,6 +1,6 @@
+import { User } from './user-list-response';
+
 export interface LoginResponse {
   token: string
-  id: number
-  username: string
-  role: string
+  user: User
 }
