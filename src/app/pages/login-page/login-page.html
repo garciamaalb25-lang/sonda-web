@@ -1,19 +1,50 @@
-<div class="row justify-content-center">
-    <div class="col-md-4">
-        <h1 class="mb-3">Acceso de administrador</h1>
-        @if(errorMessage()) {
-        <div class="alert alert-danger">{{errorMessage()}}</div>
-        }
-        <form [formGroup]="loginForm" (ngSubmit)="formSubmit()">
-            <div class="mb-3">
-                <label for="login-email" class="form-label">Email</label>
-                <input type="email" class="form-control" id="login-email" formControlName="email">
+<div class="login-layout">
+    <section class="login-hero" aria-hidden="true">
+        <span class="bubble b1"></span>
+        <span class="bubble b2"></span>
+        <span class="bubble b3"></span>
+        <span class="bubble b4"></span>
+        <span class="bubble b5"></span>
+        <div class="hero-text">
+            <img src="images/logo.png" alt="" width="56" height="56" class="mb-3">
+            <h2>SONDA</h2>
+            <p>Zonas, previsiones y comunidad de pesca submarina en un solo panel.</p>
+        </div>
+        <svg class="waves" viewBox="0 0 800 220" preserveAspectRatio="none">
+            <path d="M0 90 C140 40 260 140 400 90 C540 40 660 140 800 90 L800 220 L0 220 Z" fill="#0f8b8d" fill-opacity="0.35" />
+            <path d="M0 130 C140 80 260 180 400 130 C540 80 660 180 800 130 L800 220 L0 220 Z" fill="#0b3c4f" fill-opacity="0.7" />
+            <path d="M0 170 C140 130 260 210 400 170 C540 130 660 210 800 170 L800 220 L0 220 Z" fill="#072533" />
+        </svg>
+    </section>
+
+    <section class="login-panel">
+        <div class="login-box">
+            <h1 class="mb-1">Acceso de administrador</h1>
+            <p class="text-secondary mb-4">Entra para gestionar SONDA.</p>
+            @if(errorMessage()) {
+            <div class="alert alert-danger d-flex align-items-center gap-2" role="alert">
+                <i class="bi bi-exclamation-triangle-fill"></i> {{errorMessage()}}
             </div>
-            <div class="mb-3">
-                <label for="login-password" class="form-label">Contraseña</label>
-                <input type="password" class="form-control" id="login-password" formControlName="password">
-            </div>
-            <button type="submit" class="btn btn-primary">Entrar</button>
-        </form>
-    </div>
+            }
+            <form [formGroup]="loginForm" (ngSubmit)="formSubmit()">
+                <div class="mb-3">
+                    <label for="login-email" class="form-label">Email</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-envelope-fill"></i></span>
+                        <input type="email" class="form-control" id="login-email" formControlName="email" autocomplete="username">
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="login-password" class="form-label">Contraseña</label>
+                    <div class="input-group">
+                        <span class="input-group-text"><i class="bi bi-lock-fill"></i></span>
+                        <input type="password" class="form-control" id="login-password" formControlName="password" autocomplete="current-password">
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary w-100 py-2">
+                    <i class="bi bi-box-arrow-in-right"></i> Entrar
+                </button>
+            </form>
+        </div>
+    </section>
 </div>
