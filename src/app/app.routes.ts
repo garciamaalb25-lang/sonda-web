@@ -10,6 +10,7 @@ import { AdPage } from './pages/ad-page/ad-page';
 import { TidePage } from './pages/tide-page/tide-page';
 import { LoginPage } from './pages/login-page/login-page';
 import { authGuard } from './guards/auth.guard';
+import { DashboardPage } from './pages/dashboard-page/dashboard-page';
 import { NotFoundPage } from './pages/not-found-page/not-found-page';
 
 export const routes: Routes = [
@@ -18,11 +19,11 @@ export const routes: Routes = [
     {path: 'licenses', canActivate: [authGuard], component: LicensePage},
     {path: 'zones', canActivate: [authGuard], component: ZonePage},
     {path: 'forecasts', canActivate: [authGuard], component: ForecastPage},
+    {path: 'tides', canActivate: [authGuard], component: TidePage},
     {path: 'sea-reports', canActivate: [authGuard], component: SeaReportPage},
     {path: 'spots', canActivate: [authGuard], component: SpotPage},
     {path: 'meetups', canActivate: [authGuard], component: MeetupPage},
     {path: 'ads', canActivate: [authGuard], component: AdPage},
-    {path: 'tides', canActivate: [authGuard], component: TidePage},
-    {path: '', pathMatch: 'full', redirectTo: '/users'},
+    {path: '', pathMatch: 'full', canActivate: [authGuard], component: DashboardPage},
     {path: '**', component: NotFoundPage},
 ];

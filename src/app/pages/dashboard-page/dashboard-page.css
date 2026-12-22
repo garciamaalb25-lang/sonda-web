@@ -1,0 +1,69 @@
+.stat-card .card-body {
+  position: relative;
+}
+
+.stat-icon {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 2.5rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.7rem;
+  background: rgba(15, 139, 141, 0.12);
+  color: var(--sonda-teal);
+  font-size: 1.2rem;
+}
+
+.stat-number {
+  font-size: 2.4rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--sonda-abyss);
+}
+
+.stat-label {
+  margin-top: 0.35rem;
+  font-weight: 600;
+}
+
+.stat-detail {
+  margin-top: 0.15rem;
+  font-size: 0.85rem;
+  color: #5b7480;
+}
+
+.progress {
+  height: 0.5rem;
+  background: rgba(15, 139, 141, 0.15);
+}
+
+.progress-bar {
+  background: var(--sonda-teal);
+}
+
+.section-card {
+  color: inherit;
+}
+
+.section-icon {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 0.75rem;
+  background: var(--sonda-deep);
+  color: #fff;
+  font-size: 1.25rem;
+}
+
+.section-card:hover .section-icon {
+  background: var(--sonda-teal);
+}
+
+.section-name {
+  color: var(--sonda-abyss);
+}
