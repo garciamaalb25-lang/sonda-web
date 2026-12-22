@@ -1,19 +1,21 @@
 export interface MeetupListResponse {
-  count: number
-  page: number
-  results: Meetup[]
+  data: Meetup[]
+}
+
+export interface MeetupResponse {
+  data: Meetup
 }
 
 export interface Meetup {
   id: number
+  spot_id: number
   title: string
-  spotId: number
-  spotName: string
-  zoneName: string
-  dateTime: string
-  maxParticipants: number
-  currentParticipants: number
-  minLevel: string
+  date_time: string
+  max_participants: number
+  min_level: string
   status: string
-  organizer: string
+  meeting_point: string
+  description?: string
+  user_id?: number
+  participants_count?: number
 }

@@ -11,6 +11,8 @@ export class MeetupItemComponent {
   meetup = input<Meetup>();
   editClicked = output<Meetup>();
   deleteClicked = output<Meetup>();
+  joinClicked = output<Meetup>();
+  leaveClicked = output<Meetup>();
 
   emitEditClicked() {
     this.editClicked.emit(this.meetup()!);
@@ -18,5 +20,13 @@ export class MeetupItemComponent {
 
   emitDeleteClicked() {
     this.deleteClicked.emit(this.meetup()!);
+  }
+
+  emitJoinClicked() {
+    this.joinClicked.emit(this.meetup()!);
+  }
+
+  emitLeaveClicked() {
+    this.leaveClicked.emit(this.meetup()!);
   }
 }

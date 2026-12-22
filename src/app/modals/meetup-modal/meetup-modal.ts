@@ -15,21 +15,20 @@ export class MeetupModal implements OnInit {
   meetupSaved = output<Meetup>();
 
   meetupForm = new FormGroup({
+    spot_id: new FormControl(0),
     title: new FormControl(''),
-    spotId: new FormControl(0),
-    spotName: new FormControl(''),
-    zoneName: new FormControl(''),
-    dateTime: new FormControl(''),
-    maxParticipants: new FormControl(0),
-    currentParticipants: new FormControl(0),
-    minLevel: new FormControl(''),
-    status: new FormControl(''),
-    organizer: new FormControl(''),
+    date_time: new FormControl(''),
+    max_participants: new FormControl(2),
+    min_level: new FormControl('principiante'),
+    status: new FormControl('abierta'),
+    meeting_point: new FormControl(''),
+    description: new FormControl(''),
   });
 
   ngOnInit(): void {
     if (this.meetup) {
       this.meetupForm.patchValue(this.meetup);
+      this.meetupForm.patchValue({ date_time: this.meetup.date_time.slice(0, 16) });
     }
   }
 

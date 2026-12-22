@@ -1,14 +1,23 @@
-<section class="card">
+<section class="card h-100">
     <div class="card-body">
-        <h4 class="card-title">{{meetup()?.title}}</h4>
-        <p class="card-text mb-1">Spot: {{meetup()?.spotName}}</p>
-        <p class="card-text mb-1">Fecha: {{meetup()?.dateTime}}</p>
-        <p class="card-text mb-1">Participantes: {{meetup()?.currentParticipants}}</p>
-        <p class="card-text mb-1">Máx.: {{meetup()?.maxParticipants}}</p>
-        <p class="card-text mb-1">Nivel mínimo: {{meetup()?.minLevel}}</p>
-        <p class="card-text mb-1">Estado: {{meetup()?.status}}</p>
-        <p class="card-text mb-1">Organizador: {{meetup()?.organizer}}</p>
-        <button type="button" class="btn btn-sm btn-primary mt-2 me-2" (click)="emitEditClicked()"><i class="bi bi-pencil-fill"></i> Editar</button>
-        <button type="button" class="btn btn-sm btn-danger mt-2" (click)="emitDeleteClicked()"><i class="bi bi-trash3-fill"></i> Eliminar</button>
+        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <h4 class="card-title mb-0">{{meetup()?.title}}</h4>
+            <span class="badge" [class.text-bg-success]="meetup()?.status === 'abierta'"
+                [class.text-bg-secondary]="meetup()?.status === 'completa'"
+                [class.text-bg-danger]="meetup()?.status === 'cancelada'">{{meetup()?.status}}</span>
+        </div>
+        <p class="text-secondary mb-2"><i class="bi bi-clock-fill"></i> {{meetup()?.date_time?.slice(0, 10)}} {{meetup()?.date_time?.slice(11, 16)}}</p>
+        <p class="card-text mb-1"><i class="bi bi-geo-alt-fill"></i> {{meetup()?.meeting_point}}</p>
+        <p class="card-text mb-1"><i class="bi bi-pin-map-fill"></i> Spot {{meetup()?.spot_id}}</p>
+        <p class="card-text mb-1"><i class="bi bi-bar-chart-fill"></i> Nivel: {{meetup()?.min_level}}</p>
+        <p class="card-text mb-1"><i class="bi bi-people-fill"></i> {{meetup()?.participants_count ?? 0}} de {{meetup()?.max_participants}} apuntados</p>
+        <div class="d-flex flex-wrap gap-2 mt-2">
+            <button type="button" class="btn btn-sm btn-success" (click)="emitJoinClicked()"><i class="bi bi-person-plus-fill"></i> Apuntarme</button>
+            <button type="button" class="btn btn-sm btn-outline-secondary" (click)="emitLeaveClicked()"><i class="bi bi-person-dash-fill"></i> Salirme</button>
+        </div>
+        <div class="mt-2">
+            <button type="button" class="btn btn-sm btn-primary me-2" (click)="emitEditClicked()"><i class="bi bi-pencil-fill"></i> Editar</button>
+            <button type="button" class="btn btn-sm btn-danger" (click)="emitDeleteClicked()"><i class="bi bi-trash3-fill"></i> Eliminar</button>
+        </div>
     </div>
 </section>

@@ -1,11 +1,19 @@
-<h1>Quedadas</h1>
-<button type="button" class="btn btn-primary mb-3" (click)="openAddModal()">Añadir quedada</button>
+<div class="page-header">
+    <h1><i class="bi bi-calendar-event-fill"></i> Quedadas</h1>
+    <button type="button" class="btn btn-primary" (click)="openAddModal()"><i class="bi bi-plus-lg"></i> Añadir quedada</button>
+</div>
+@if(errorMessage()) {
+<div class="alert alert-danger">{{errorMessage()}}</div>
+}
 
-<div class="row">
+<div class="row g-3">
     @for(meetup of meetupList(); track meetup.id) {
-    <div class="col-md-3 mb-3">
+    <div class="col-md-6 col-xl-4">
         <app-meetup-item-component [meetup]="meetup" (editClicked)="openEditModal($event)"
-            (deleteClicked)="openDeleteModal($event)"></app-meetup-item-component>
+            (deleteClicked)="openDeleteModal($event)"
+            (joinClicked)="join($event)" (leaveClicked)="leave($event)"></app-meetup-item-component>
     </div>
+    } @empty {
+    <p class="text-secondary">No hay quedadas todavía.</p>
     }
 </div>
