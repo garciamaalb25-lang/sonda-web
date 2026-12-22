@@ -15,21 +15,20 @@ export class SeaReportModal implements OnInit {
   seaReportSaved = output<SeaReport>();
 
   seaReportForm = new FormGroup({
-    zoneId: new FormControl(0),
-    spotId: new FormControl(0),
-    spotName: new FormControl(''),
-    username: new FormControl(''),
+    zone_id: new FormControl(0),
+    spot_id: new FormControl(0),
     date: new FormControl(''),
     visibility: new FormControl(0),
-    waterTemperature: new FormControl(0),
-    windDirection: new FormControl(''),
-    waveHeight: new FormControl(0),
+    water_temperature: new FormControl(0),
+    wind_direction: new FormControl('N'),
+    wave_height: new FormControl(0),
     comment: new FormControl(''),
   });
 
   ngOnInit(): void {
     if (this.seaReport) {
       this.seaReportForm.patchValue(this.seaReport);
+    this.seaReportForm.patchValue({ date: this.seaReport.date.slice(0, 10) });
     }
   }
 

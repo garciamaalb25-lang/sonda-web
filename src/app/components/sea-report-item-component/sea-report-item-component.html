@@ -1,14 +1,17 @@
-<section class="card">
+<section class="card h-100">
     <div class="card-body">
-        <h4 class="card-title">{{seaReport()?.spotName}}</h4>
-        <p class="card-text mb-1">Usuario: {{seaReport()?.username}}</p>
-        <p class="card-text mb-1">Fecha: {{seaReport()?.date}}</p>
-        <p class="card-text mb-1">Visibilidad (m): {{seaReport()?.visibility}}</p>
-        <p class="card-text mb-1">Agua (ºC): {{seaReport()?.waterTemperature}}</p>
-        <p class="card-text mb-1">Viento: {{seaReport()?.windDirection}}</p>
-        <p class="card-text mb-1">Ola (m): {{seaReport()?.waveHeight}}</p>
-        <p class="card-text mb-1">Comentario: {{seaReport()?.comment}}</p>
-        <button type="button" class="btn btn-sm btn-primary mt-2 me-2" (click)="emitEditClicked()"><i class="bi bi-pencil-fill"></i> Editar</button>
-        <button type="button" class="btn btn-sm btn-danger mt-2" (click)="emitDeleteClicked()"><i class="bi bi-trash3-fill"></i> Eliminar</button>
+        <h4 class="card-title">{{seaReport()?.date?.slice(0, 10)}}</h4>
+        <p class="text-secondary mb-2"><i class="bi bi-pin-map-fill"></i> Spot {{seaReport()?.spot_id}} · Zona {{seaReport()?.zone_id}}</p>
+        <p class="card-text mb-1"><i class="bi bi-eye-fill"></i> Visibilidad: {{seaReport()?.visibility}} m</p>
+        <p class="card-text mb-1"><i class="bi bi-thermometer-half"></i> Agua: {{seaReport()?.water_temperature}} ºC</p>
+        <p class="card-text mb-1"><i class="bi bi-wind"></i> Viento: {{seaReport()?.wind_direction}}</p>
+        <p class="card-text mb-1"><i class="bi bi-water"></i> Ola: {{seaReport()?.wave_height}} m</p>
+        @if(seaReport()?.comment) {
+        <p class="card-text fst-italic text-secondary mb-1">{{seaReport()?.comment}}</p>
+        }
+        <div class="mt-2">
+            <button type="button" class="btn btn-sm btn-primary me-2" (click)="emitEditClicked()"><i class="bi bi-pencil-fill"></i> Editar</button>
+            <button type="button" class="btn btn-sm btn-danger" (click)="emitDeleteClicked()"><i class="bi bi-trash3-fill"></i> Eliminar</button>
+        </div>
     </div>
 </section>
