@@ -1,4 +1,5 @@
-import { Component, inject, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
 import { Meetup } from '../../interfaces/meetup-list-response';
 import { MeetupService } from '../../services/meetup-service';
@@ -12,20 +13,31 @@ import { ConfirmDeleteModal } from '../../shared/confirm-delete-modal/confirm-de
   styleUrl: './meetup-page.css',
   templateUrl: './meetup-page.html',
 })
-export class MeetupPage {
+export class MeetupPage implements OnInit {
   meetupService = inject(MeetupService);
   private modalService = inject(NgbModal);
 
-  meetupList = signal<Meetup[]>([
-    { id: 1, title: 'Salida matinal en Tarifa', spotId: 1, spotName: 'Isla de las Palomas', zoneName: 'Tarifa', dateTime: '2026-11-22T08:30', maxParticipants: 6, currentParticipants: 3, minLevel: 'INTERMEDIO', status: 'ABIERTA', organizer: 'pescador_huelva' },
-    { id: 2, title: 'Apnea en Cabo de Gata', spotId: 3, spotName: 'Cala San Pedro', zoneName: 'Cabo de Gata', dateTime: '2026-11-29T10:00', maxParticipants: 4, currentParticipants: 4, minLevel: 'AVANZADO', status: 'COMPLETA', organizer: 'apnea_cadiz' },
-  ]);
+  meetupList = signal<Meetup[]>([]);
+  errorMessage = signal('');
+
+  ngOnInit(): void {
+    this.loadList();
+  }
+
+  loadList() {
+    this.meetupService.getAll().subscribe({
+      next: (response) => this.meetupList.set(response.data),
+      error: (error: HttpErrorResponse) => this.showError(error),
+    });
+  }
 
   openAddModal() {
     const modalRef = this.modalService.open(MeetupModal);
     modalRef.componentInstance.meetupSaved.subscribe((newMeetup: Meetup) => {
-      newMeetup.id = Date.now();
-      this.meetupList.set([...this.meetupList(), newMeetup]);
+      this.meetupService.create(newMeetup).subscribe({
+        next: () => this.loadList(),
+        error: (error: HttpErrorResponse) => this.showError(error),
+      });
     });
   }
 
@@ -33,7 +45,10 @@ export class MeetupPage {
     const modalRef = this.modalService.open(MeetupModal);
     modalRef.componentInstance.meetup = meetup;
     modalRef.componentInstance.meetupSaved.subscribe((editedMeetup: Meetup) => {
-      this.meetupList.set(this.meetupList().map(item => item.id === editedMeetup.id ? editedMeetup : item));
+      this.meetupService.update(editedMeetup.id, editedMeetup).subscribe({
+        next: () => this.loadList(),
+        error: (error: HttpErrorResponse) => this.showError(error),
+      });
     });
   }
 
@@ -42,8 +57,29 @@ export class MeetupPage {
     modalRef.componentInstance.itemName = meetup.title;
     modalRef.componentInstance.confirmDelete.subscribe((confirmed: boolean) => {
       if (confirmed) {
-        this.meetupList.set(this.meetupList().filter(item => item.id !== meetup.id));
+        this.meetupService.delete(meetup.id).subscribe({
+          next: () => this.loadList(),
+          error: (error: HttpErrorResponse) => this.showError(error),
+        });
       }
     });
+  }
+
+  join(meetup: Meetup) {
+    this.meetupService.join(meetup.id).subscribe({
+      next: () => this.loadList(),
+      error: (error: HttpErrorResponse) => this.showError(error),
+    });
+  }
+
+  leave(meetup: Meetup) {
+    this.meetupService.leave(meetup.id).subscribe({
+      next: () => this.loadList(),
+      error: (error: HttpErrorResponse) => this.showError(error),
+    });
+  }
+
+  private showError(error: HttpErrorResponse) {
+    this.errorMessage.set(error.error?.message ?? 'No se pudo completar la operación.');
   }
 }

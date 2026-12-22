@@ -1,7 +1,10 @@
-import { Component, inject, signal } from '@angular/core';
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, inject, OnInit, signal } from '@angular/core';
 import { NgbModal } from '@ng-bootstrap/ng-bootstrap';
-import { Ad } from '../../interfaces/ad-list-response';
+import { Ad, AdPhoto } from '../../interfaces/ad-list-response';
 import { AdService } from '../../services/ad-service';
+import { AdPhotoService } from '../../services/ad-photo-service';
+import { AdPhotoModal } from '../../modals/ad-photo-modal/ad-photo-modal';
 import { AdItemComponent } from '../../components/ad-item-component/ad-item-component';
 import { AdModal } from '../../modals/ad-modal/ad-modal';
 import { ConfirmDeleteModal } from '../../shared/confirm-delete-modal/confirm-delete-modal';
@@ -12,21 +15,32 @@ import { ConfirmDeleteModal } from '../../shared/confirm-delete-modal/confirm-de
   styleUrl: './ad-page.css',
   templateUrl: './ad-page.html',
 })
-export class AdPage {
+export class AdPage implements OnInit {
   adService = inject(AdService);
+  private adPhotoService = inject(AdPhotoService);
   private modalService = inject(NgbModal);
 
-  adList = signal<Ad[]>([
-    { id: 1, title: 'Fusil Cressi 90', category: 'FUSIL', price: 120, condition: 'COMO_NUEVO', city: 'Huelva', mainPhotoUrl: '', status: 'PUBLICADO', createdAt: '2026-11-02' },
-    { id: 2, title: 'Traje 7mm talla L', category: 'TRAJE', price: 80, condition: 'USADO', city: 'Cádiz', mainPhotoUrl: '', status: 'PENDIENTE', createdAt: '2026-11-10' },
-    { id: 3, title: 'Aletas de carbono', category: 'ALETAS', price: 150, condition: 'NUEVO', city: 'Málaga', mainPhotoUrl: '', status: 'VENDIDO', createdAt: '2026-10-21' },
-  ]);
+  adList = signal<Ad[]>([]);
+  errorMessage = signal('');
+
+  ngOnInit(): void {
+    this.loadList();
+  }
+
+  loadList() {
+    this.adService.getAll().subscribe({
+      next: (response) => this.adList.set(response.data),
+      error: (error: HttpErrorResponse) => this.showError(error),
+    });
+  }
 
   openAddModal() {
     const modalRef = this.modalService.open(AdModal);
     modalRef.componentInstance.adSaved.subscribe((newAd: Ad) => {
-      newAd.id = Date.now();
-      this.adList.set([...this.adList(), newAd]);
+      this.adService.create(newAd).subscribe({
+        next: () => this.loadList(),
+        error: (error: HttpErrorResponse) => this.showError(error),
+      });
     });
   }
 
@@ -34,7 +48,10 @@ export class AdPage {
     const modalRef = this.modalService.open(AdModal);
     modalRef.componentInstance.ad = ad;
     modalRef.componentInstance.adSaved.subscribe((editedAd: Ad) => {
-      this.adList.set(this.adList().map(item => item.id === editedAd.id ? editedAd : item));
+      this.adService.update(editedAd.id, editedAd).subscribe({
+        next: () => this.loadList(),
+        error: (error: HttpErrorResponse) => this.showError(error),
+      });
     });
   }
 
@@ -43,8 +60,32 @@ export class AdPage {
     modalRef.componentInstance.itemName = ad.title;
     modalRef.componentInstance.confirmDelete.subscribe((confirmed: boolean) => {
       if (confirmed) {
-        this.adList.set(this.adList().filter(item => item.id !== ad.id));
+        this.adService.delete(ad.id).subscribe({
+          next: () => this.loadList(),
+          error: (error: HttpErrorResponse) => this.showError(error),
+        });
       }
     });
+  }
+
+  openAddPhotoModal(ad: Ad) {
+    const modalRef = this.modalService.open(AdPhotoModal);
+    modalRef.componentInstance.photoSaved.subscribe((url: string) => {
+      this.adPhotoService.create({ url, ad_id: ad.id }).subscribe({
+        next: () => this.loadList(),
+        error: (error: HttpErrorResponse) => this.showError(error),
+      });
+    });
+  }
+
+  deletePhoto(photo: AdPhoto) {
+    this.adPhotoService.delete(photo.id).subscribe({
+      next: () => this.loadList(),
+      error: (error: HttpErrorResponse) => this.showError(error),
+    });
+  }
+
+  private showError(error: HttpErrorResponse) {
+    this.errorMessage.set(error.error?.message ?? 'No se pudo completar la operación.');
   }
 }

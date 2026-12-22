@@ -16,12 +16,14 @@ export class AdModal implements OnInit {
 
   adForm = new FormGroup({
     title: new FormControl(''),
-    category: new FormControl(''),
+    category: new FormControl('neopreno'),
+    brand: new FormControl(''),
     price: new FormControl(0),
-    condition: new FormControl(''),
+    condition: new FormControl('nuevo'),
     city: new FormControl(''),
-    mainPhotoUrl: new FormControl(''),
-    status: new FormControl(''),
+    main_photo_url: new FormControl(''),
+    status: new FormControl('activo'),
+    description: new FormControl(''),
   });
 
   ngOnInit(): void {

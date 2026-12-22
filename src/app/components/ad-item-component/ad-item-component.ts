@@ -1,5 +1,5 @@
 import { Component, input, output } from '@angular/core';
-import { Ad } from '../../interfaces/ad-list-response';
+import { Ad, AdPhoto } from '../../interfaces/ad-list-response';
 
 @Component({
   imports: [],
@@ -11,6 +11,8 @@ export class AdItemComponent {
   ad = input<Ad>();
   editClicked = output<Ad>();
   deleteClicked = output<Ad>();
+  addPhotoClicked = output<Ad>();
+  deletePhotoClicked = output<AdPhoto>();
 
   emitEditClicked() {
     this.editClicked.emit(this.ad()!);
@@ -18,5 +20,13 @@ export class AdItemComponent {
 
   emitDeleteClicked() {
     this.deleteClicked.emit(this.ad()!);
+  }
+
+  emitAddPhotoClicked() {
+    this.addPhotoClicked.emit(this.ad()!);
+  }
+
+  emitDeletePhotoClicked(photo: AdPhoto) {
+    this.deletePhotoClicked.emit(photo);
   }
 }

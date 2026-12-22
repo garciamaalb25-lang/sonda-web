@@ -1,20 +1,20 @@
 export interface SeaReportListResponse {
-  count: number
-  page: number
-  results: SeaReport[]
+  data: SeaReport[]
+}
+
+export interface SeaReportResponse {
+  data: SeaReport
 }
 
 export interface SeaReport {
   id: number
-  zoneId: number
-  spotId: number
-  spotName: string
-  username: string
+  zone_id: number
+  spot_id: number
   date: string
   visibility: number
-  waterTemperature: number
-  windDirection: string
-  waveHeight: number
-  comment: string
-  createdAt: string
+  water_temperature: number
+  wind_direction: string
+  wave_height: number
+  comment?: string
+  user_id?: number
 }

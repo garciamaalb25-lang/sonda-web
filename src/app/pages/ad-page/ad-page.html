@@ -1,11 +1,19 @@
-<h1>Anuncios</h1>
-<button type="button" class="btn btn-primary mb-3" (click)="openAddModal()">Añadir anuncio</button>
+<div class="page-header">
+    <h1><i class="bi bi-megaphone-fill"></i> Anuncios</h1>
+    <button type="button" class="btn btn-primary" (click)="openAddModal()"><i class="bi bi-plus-lg"></i> Añadir anuncio</button>
+</div>
+@if(errorMessage()) {
+<div class="alert alert-danger">{{errorMessage()}}</div>
+}
 
-<div class="row">
+<div class="row g-3">
     @for(ad of adList(); track ad.id) {
-    <div class="col-md-3 mb-3">
+    <div class="col-md-6 col-xl-4">
         <app-ad-item-component [ad]="ad" (editClicked)="openEditModal($event)"
-            (deleteClicked)="openDeleteModal($event)"></app-ad-item-component>
+            (deleteClicked)="openDeleteModal($event)"
+            (addPhotoClicked)="openAddPhotoModal($event)" (deletePhotoClicked)="deletePhoto($event)"></app-ad-item-component>
     </div>
+    } @empty {
+    <p class="text-secondary">No hay anuncios todavía.</p>
     }
 </div>

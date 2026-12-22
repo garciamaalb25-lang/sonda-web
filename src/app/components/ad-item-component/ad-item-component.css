@@ -1,0 +1,40 @@
+.ad-main-photo {
+  width: 100%;
+  height: 11rem;
+  object-fit: cover;
+  border-radius: var(--bs-border-radius-lg) var(--bs-border-radius-lg) 0 0;
+  background: rgba(7, 37, 51, 0.08);
+}
+
+.ad-price {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--sonda-teal-dark);
+}
+
+.ad-thumb {
+  position: relative;
+  width: 3.5rem;
+  height: 3.5rem;
+}
+
+.ad-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.5rem;
+  background: rgba(7, 37, 51, 0.08);
+}
+
+.ad-thumb-delete {
+  position: absolute;
+  top: -0.35rem;
+  right: -0.35rem;
+  width: 1.3rem;
+  height: 1.3rem;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  font-size: 0.6rem;
+  border-radius: 50%;
+}

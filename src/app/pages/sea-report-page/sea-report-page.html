@@ -1,11 +1,18 @@
-<h1>Reportes</h1>
-<button type="button" class="btn btn-primary mb-3" (click)="openAddModal()">Añadir reporte</button>
+<div class="page-header">
+    <h1><i class="bi bi-water"></i> Reportes del mar</h1>
+    <button type="button" class="btn btn-primary" (click)="openAddModal()"><i class="bi bi-plus-lg"></i> Añadir reporte</button>
+</div>
+@if(errorMessage()) {
+<div class="alert alert-danger">{{errorMessage()}}</div>
+}
 
-<div class="row">
+<div class="row g-3">
     @for(seaReport of seaReportList(); track seaReport.id) {
-    <div class="col-md-3 mb-3">
+    <div class="col-md-6 col-xl-4">
         <app-sea-report-item-component [seaReport]="seaReport" (editClicked)="openEditModal($event)"
             (deleteClicked)="openDeleteModal($event)"></app-sea-report-item-component>
     </div>
+    } @empty {
+    <p class="text-secondary">No hay reportes todavía.</p>
     }
 </div>
