@@ -1,0 +1,31 @@
+<div class="modal-header">
+    <h4 class="modal-title">@if(tide) { Editar marea } @else { Nueva marea }</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss()"></button>
+</div>
+<form [formGroup]="tideForm">
+    <div class="modal-body">
+        <div class="mb-3">
+            <label for="tide-forecast_id" class="form-label">ID de previsión</label>
+            <input type="number" class="form-control" id="tide-forecast_id" formControlName="forecast_id">
+        </div>
+        <div class="mb-3">
+            <label for="tide-type" class="form-label">Tipo</label>
+            <select id="tide-type" class="form-select" formControlName="type">
+                <option value="pleamar">pleamar</option>
+                <option value="bajamar">bajamar</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="tide-time" class="form-label">Hora</label>
+            <input type="time" class="form-control" id="tide-time" formControlName="time">
+        </div>
+        <div class="mb-3">
+            <label for="tide-height" class="form-label">Altura (m)</label>
+            <input type="number" step="0.01" class="form-control" id="tide-height" formControlName="height">
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" (click)="activeModal.dismiss()">Cancelar</button>
+        <button type="button" class="btn btn-primary" (click)="formSubmit()">Guardar</button>
+    </div>
+</form>
