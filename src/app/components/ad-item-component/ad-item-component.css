@@ -19,6 +19,9 @@
 }
 
 .ad-thumb img {
+  display: block;
+  overflow: hidden;
+  font-size: 0.6rem;
   width: 100%;
   height: 100%;
   object-fit: cover;

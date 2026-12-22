@@ -29,7 +29,10 @@ export class AdPage implements OnInit {
 
   loadList() {
     this.adService.getAll().subscribe({
-      next: (response) => this.adList.set(response.data),
+      next: (response) => {
+        this.adList.set(response.data);
+        this.errorMessage.set('');
+      },
       error: (error: HttpErrorResponse) => this.showError(error),
     });
   }

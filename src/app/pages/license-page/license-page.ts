@@ -26,7 +26,10 @@ export class LicensePage implements OnInit {
 
   loadList() {
     this.licenseService.getAll().subscribe({
-      next: (response) => this.licenseList.set(response.data),
+      next: (response) => {
+        this.licenseList.set(response.data);
+        this.errorMessage.set('');
+      },
       error: (error: HttpErrorResponse) => this.showError(error),
     });
   }

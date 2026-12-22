@@ -26,7 +26,10 @@ export class TidePage implements OnInit {
 
   loadList() {
     this.tideService.getAll().subscribe({
-      next: (response) => this.tideList.set(response.data),
+      next: (response) => {
+        this.tideList.set(response.data);
+        this.errorMessage.set('');
+      },
       error: (error: HttpErrorResponse) => this.showError(error),
     });
   }

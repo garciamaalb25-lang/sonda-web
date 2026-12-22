@@ -26,7 +26,10 @@ export class SpotPage implements OnInit {
 
   loadList() {
     this.spotService.getAll().subscribe({
-      next: (response) => this.spotList.set(response.data),
+      next: (response) => {
+        this.spotList.set(response.data);
+        this.errorMessage.set('');
+      },
       error: (error: HttpErrorResponse) => this.showError(error),
     });
   }

@@ -28,7 +28,7 @@ export class MeetupModal implements OnInit {
   ngOnInit(): void {
     if (this.meetup) {
       this.meetupForm.patchValue(this.meetup);
-    this.meetupForm.patchValue({ date_time: this.meetup.date_time.slice(0, 16) });
+      this.meetupForm.patchValue({ date_time: this.meetup.date_time.slice(0, 16) });
     }
   }
 

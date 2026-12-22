@@ -26,7 +26,10 @@ export class ZonePage implements OnInit {
 
   loadList() {
     this.zoneService.getAll().subscribe({
-      next: (response) => this.zoneList.set(response.data),
+      next: (response) => {
+        this.zoneList.set(response.data);
+        this.errorMessage.set('');
+      },
       error: (error: HttpErrorResponse) => this.showError(error),
     });
   }

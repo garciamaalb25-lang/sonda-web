@@ -24,7 +24,7 @@ export class TideModal implements OnInit {
   ngOnInit(): void {
     if (this.tide) {
       this.tideForm.patchValue(this.tide);
-    this.tideForm.patchValue({ time: this.tide.time.slice(0, 5) });
+      this.tideForm.patchValue({ time: this.tide.time.slice(0, 5) });
     }
   }
 

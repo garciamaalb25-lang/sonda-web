@@ -26,7 +26,10 @@ export class ForecastPage implements OnInit {
 
   loadList() {
     this.forecastService.getAll().subscribe({
-      next: (response) => this.forecastList.set(response.data),
+      next: (response) => {
+        this.forecastList.set(response.data);
+        this.errorMessage.set('');
+      },
       error: (error: HttpErrorResponse) => this.showError(error),
     });
   }

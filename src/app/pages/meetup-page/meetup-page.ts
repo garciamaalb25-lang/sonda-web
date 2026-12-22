@@ -26,7 +26,10 @@ export class MeetupPage implements OnInit {
 
   loadList() {
     this.meetupService.getAll().subscribe({
-      next: (response) => this.meetupList.set(response.data),
+      next: (response) => {
+        this.meetupList.set(response.data);
+        this.errorMessage.set('');
+      },
       error: (error: HttpErrorResponse) => this.showError(error),
     });
   }

@@ -28,7 +28,7 @@ export class SeaReportModal implements OnInit {
   ngOnInit(): void {
     if (this.seaReport) {
       this.seaReportForm.patchValue(this.seaReport);
-    this.seaReportForm.patchValue({ date: this.seaReport.date.slice(0, 10) });
+      this.seaReportForm.patchValue({ date: this.seaReport.date.slice(0, 10) });
     }
   }
 

@@ -26,7 +26,10 @@ export class UserPage implements OnInit {
 
   loadList() {
     this.userService.getAll().subscribe({
-      next: (response) => this.userList.set(response.data),
+      next: (response) => {
+        this.userList.set(response.data);
+        this.errorMessage.set('');
+      },
       error: (error: HttpErrorResponse) => this.showError(error),
     });
   }
