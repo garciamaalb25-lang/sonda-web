@@ -1,0 +1,16 @@
+<div class="modal-header">
+    <h4 class="modal-title">Añadir foto</h4>
+    <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss()"></button>
+</div>
+<form [formGroup]="photoForm">
+    <div class="modal-body">
+        <div class="mb-3">
+            <label for="ad-photo-url" class="form-label">URL de la foto</label>
+            <input type="url" class="form-control" id="ad-photo-url" formControlName="url" placeholder="https://...">
+        </div>
+    </div>
+    <div class="modal-footer">
+        <button type="button" class="btn btn-outline-secondary" (click)="activeModal.dismiss()">Cancelar</button>
+        <button type="button" class="btn btn-primary" (click)="formSubmit()">Guardar</button>
+    </div>
+</form>
