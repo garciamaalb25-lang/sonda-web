@@ -1,29 +1,34 @@
+@if(authService.isLoggedIn()) {
 <header data-bs-theme="dark">
-  <nav class="navbar navbar-expand-md navbar-dark bg-dark">
-    <div class="container-fluid">
-      <a class="navbar-brand" routerLink="/">
+  <nav class="navbar navbar-expand app-navbar">
+    <div class="container-xl flex-wrap">
+      <a class="navbar-brand d-flex align-items-center gap-2" routerLink="/">
         <img src="images/logo.png" alt="Logo SONDA" width="30" height="30">
         SONDA Admin
       </a>
-      @if(authService.isLoggedIn()) {
-      <ul class="navbar-nav me-auto mb-2 mb-md-0">
-          <li class="nav-item"><a href="#" class="nav-link" routerLink="/users">Usuarios</a> </li>
-          <li class="nav-item"><a href="#" class="nav-link" routerLink="/licenses">Licencias</a> </li>
-          <li class="nav-item"><a href="#" class="nav-link" routerLink="/zones">Zonas</a> </li>
-          <li class="nav-item"><a href="#" class="nav-link" routerLink="/forecasts">Previsiones</a> </li>
-          <li class="nav-item"><a href="#" class="nav-link" routerLink="/sea-reports">Reportes</a> </li>
-          <li class="nav-item"><a href="#" class="nav-link" routerLink="/spots">Spots</a> </li>
-          <li class="nav-item"><a href="#" class="nav-link" routerLink="/meetups">Quedadas</a> </li>
-          <li class="nav-item"><a href="#" class="nav-link" routerLink="/ads">Anuncios</a> </li>
-      </ul>
-      <button type="button" class="btn btn-outline-light btn-sm" (click)="authService.logout()">Cerrar sesión</button>
-      }
+      <div class="navbar-collapse flex-wrap gap-2" id="menu">
+        <ul class="navbar-nav me-auto flex-wrap">
+          <li class="nav-item"><a class="nav-link" routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}"><i class="bi bi-speedometer2"></i> Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/users" routerLinkActive="active"><i class="bi bi-people-fill"></i> Usuarios</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/licenses" routerLinkActive="active"><i class="bi bi-card-checklist"></i> Licencias</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/zones" routerLinkActive="active"><i class="bi bi-geo-alt-fill"></i> Zonas</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/forecasts" routerLinkActive="active"><i class="bi bi-cloud-sun-fill"></i> Previsiones</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/sea-reports" routerLinkActive="active"><i class="bi bi-water"></i> Reportes</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/spots" routerLinkActive="active"><i class="bi bi-pin-map-fill"></i> Spots</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/meetups" routerLinkActive="active"><i class="bi bi-calendar-event-fill"></i> Quedadas</a></li>
+          <li class="nav-item"><a class="nav-link" routerLink="/ads" routerLinkActive="active"><i class="bi bi-megaphone-fill"></i> Anuncios</a></li>
+        </ul>
+        <button type="button" class="btn btn-outline-light btn-sm" (click)="authService.logout()">
+          <i class="bi bi-box-arrow-right"></i> Cerrar sesión
+        </button>
+      </div>
     </div>
   </nav>
 </header>
+}
 
 <main>
-  <div class="container-fluid py-4">
+  <div [class.container-xl]="authService.isLoggedIn()" [class.py-4]="authService.isLoggedIn()">
     <router-outlet></router-outlet>
   </div>
 </main>

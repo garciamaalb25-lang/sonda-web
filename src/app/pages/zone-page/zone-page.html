@@ -1,8 +1,10 @@
-<h1>Zonas</h1>
+<div class="page-header">
+    <h1><i class="bi bi-geo-alt-fill"></i> Zonas</h1>
+    <button type="button" class="btn btn-primary" (click)="openAddModal()"><i class="bi bi-plus-lg"></i> Añadir zona</button>
+</div>
 @if(errorMessage()) {
 <div class="alert alert-danger">{{errorMessage()}}</div>
 }
-<button type="button" class="btn btn-primary mb-3" (click)="openAddModal()">Añadir zona</button>
 
 <div class="row">
     @for(zone of zoneList(); track zone.id) {

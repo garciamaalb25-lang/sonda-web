@@ -1,8 +1,10 @@
-<h1>Licencias</h1>
+<div class="page-header">
+    <h1><i class="bi bi-card-checklist"></i> Licencias</h1>
+    <button type="button" class="btn btn-primary" (click)="openAddModal()"><i class="bi bi-plus-lg"></i> Añadir licencia</button>
+</div>
 @if(errorMessage()) {
 <div class="alert alert-danger">{{errorMessage()}}</div>
 }
-<button type="button" class="btn btn-primary mb-3" (click)="openAddModal()">Añadir licencia</button>
 
 <div class="row">
     @for(license of licenseList(); track license.id) {

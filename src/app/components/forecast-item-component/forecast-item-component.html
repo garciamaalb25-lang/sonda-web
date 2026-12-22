@@ -7,7 +7,7 @@
         <p class="card-text mb-1">Agua (ºC): {{forecast()?.water_temperature}}</p>
         <p class="card-text mb-1">Viento: {{forecast()?.wind_speed}} {{forecast()?.wind_direction}}</p>
         <p class="card-text mb-1">Apta: {{forecast()?.suitable ? 'Sí' : 'No'}}</p>
-        <button type="button" class="btn btn-sm btn-primary mt-2 me-2" (click)="emitEditClicked()">Editar</button>
-        <button type="button" class="btn btn-sm btn-danger mt-2" (click)="emitDeleteClicked()">Eliminar</button>
+        <button type="button" class="btn btn-sm btn-primary mt-2 me-2" (click)="emitEditClicked()"><i class="bi bi-pencil-fill"></i> Editar</button>
+        <button type="button" class="btn btn-sm btn-danger mt-2" (click)="emitDeleteClicked()"><i class="bi bi-trash3-fill"></i> Eliminar</button>
     </div>
 </section>

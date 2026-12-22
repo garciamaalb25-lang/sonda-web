@@ -1,8 +1,10 @@
-<h1>Previsiones</h1>
+<div class="page-header">
+    <h1><i class="bi bi-cloud-sun-fill"></i> Previsiones</h1>
+    <button type="button" class="btn btn-primary" (click)="openAddModal()"><i class="bi bi-plus-lg"></i> Añadir previsión</button>
+</div>
 @if(errorMessage()) {
 <div class="alert alert-danger">{{errorMessage()}}</div>
 }
-<button type="button" class="btn btn-primary mb-3" (click)="openAddModal()">Añadir previsión</button>
 
 <div class="row">
     @for(forecast of forecastList(); track forecast.id) {

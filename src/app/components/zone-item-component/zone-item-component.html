@@ -4,7 +4,7 @@
         <p class="card-text mb-1">Provincia: {{zone()?.province}}</p>
         <p class="card-text mb-1">Latitud: {{zone()?.latitude}}</p>
         <p class="card-text mb-1">Longitud: {{zone()?.longitude}}</p>
-        <button type="button" class="btn btn-sm btn-primary mt-2 me-2" (click)="emitEditClicked()">Editar</button>
-        <button type="button" class="btn btn-sm btn-danger mt-2" (click)="emitDeleteClicked()">Eliminar</button>
+        <button type="button" class="btn btn-sm btn-primary mt-2 me-2" (click)="emitEditClicked()"><i class="bi bi-pencil-fill"></i> Editar</button>
+        <button type="button" class="btn btn-sm btn-danger mt-2" (click)="emitDeleteClicked()"><i class="bi bi-trash3-fill"></i> Eliminar</button>
     </div>
 </section>

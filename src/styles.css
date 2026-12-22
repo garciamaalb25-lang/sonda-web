@@ -1,1 +1,97 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --sonda-abyss: #072533;
+  --sonda-deep: #0b3c4f;
+  --sonda-teal: #0f8b8d;
+  --sonda-teal-dark: #0b6f71;
+  --sonda-foam: #edf4f4;
+  --sonda-flag: #e63946;
+
+  --bs-primary: #0f8b8d;
+  --bs-primary-rgb: 15, 139, 141;
+  --bs-link-color: #0b6f71;
+  --bs-link-hover-color: #072533;
+  --bs-body-bg: var(--sonda-foam);
+  --bs-body-color: #12303c;
+  --bs-border-radius: 0.6rem;
+  --bs-border-radius-lg: 0.9rem;
+}
+
+body {
+  font-family: 'Segoe UI Variable Text', 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--sonda-abyss);
+}
+
+.btn-primary {
+  --bs-btn-bg: var(--sonda-teal);
+  --bs-btn-border-color: var(--sonda-teal);
+  --bs-btn-hover-bg: var(--sonda-teal-dark);
+  --bs-btn-hover-border-color: var(--sonda-teal-dark);
+  --bs-btn-active-bg: var(--sonda-abyss);
+  --bs-btn-active-border-color: var(--sonda-abyss);
+  --bs-btn-disabled-bg: var(--sonda-teal);
+  --bs-btn-disabled-border-color: var(--sonda-teal);
+}
+
+.btn-danger {
+  --bs-btn-bg: var(--sonda-flag);
+  --bs-btn-border-color: var(--sonda-flag);
+  --bs-btn-hover-bg: #c52f3b;
+  --bs-btn-hover-border-color: #c52f3b;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--sonda-teal);
+  box-shadow: 0 0 0 0.25rem rgba(15, 139, 141, 0.2);
+}
+
+.card {
+  border: 1px solid rgba(7, 37, 51, 0.08);
+  border-radius: var(--bs-border-radius-lg);
+  box-shadow: 0 1px 2px rgba(7, 37, 51, 0.06);
+  transition: box-shadow 0.15s ease, transform 0.15s ease;
+}
+
+.card:hover {
+  box-shadow: 0 8px 20px rgba(7, 37, 51, 0.12);
+  transform: translateY(-2px);
+}
+
+.card-title {
+  color: var(--sonda-abyss);
+}
+
+.page-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 1.75rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.page-header h1 i {
+  color: var(--sonda-teal);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .card {
+    transition: none;
+  }
+  .card:hover {
+    transform: none;
+  }
+}
