@@ -43,6 +43,7 @@ export class DashboardPage implements OnInit {
     { path: '/licenses', label: 'Licencias', icon: 'bi-card-checklist', text: 'Licencias de pesca' },
     { path: '/zones', label: 'Zonas', icon: 'bi-geo-alt-fill', text: 'Zonas de pesca' },
     { path: '/forecasts', label: 'Previsiones', icon: 'bi-cloud-sun-fill', text: 'Mar y meteorología' },
+    { path: '/tides', label: 'Mareas', icon: 'bi-tsunami', text: 'Pleamares y bajamares' },
     { path: '/sea-reports', label: 'Reportes', icon: 'bi-water', text: 'Estado del mar' },
     { path: '/spots', label: 'Spots', icon: 'bi-pin-map-fill', text: 'Puntos de pesca' },
     { path: '/meetups', label: 'Quedadas', icon: 'bi-calendar-event-fill', text: 'Salidas en grupo' },
