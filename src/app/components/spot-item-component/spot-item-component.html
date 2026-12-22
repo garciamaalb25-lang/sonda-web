@@ -1,13 +1,24 @@
-<section class="card">
+<section class="card h-100">
     <div class="card-body">
-        <h4 class="card-title">{{spot()?.name}}</h4>
-        <p class="card-text mb-1">Zona: {{spot()?.zoneName}}</p>
-        <p class="card-text mb-1">Fondo: {{spot()?.bottomType}}</p>
-        <p class="card-text mb-1">Prof. mínima (m): {{spot()?.minDepth}}</p>
-        <p class="card-text mb-1">Prof. máxima (m): {{spot()?.maxDepth}}</p>
-        <p class="card-text mb-1">Estado legal: {{spot()?.legalStatus}}</p>
-        <p class="card-text mb-1">Validado: {{spot()?.validated ? 'Sí' : 'No'}}</p>
-        <button type="button" class="btn btn-sm btn-primary mt-2 me-2" (click)="emitEditClicked()"><i class="bi bi-pencil-fill"></i> Editar</button>
-        <button type="button" class="btn btn-sm btn-danger mt-2" (click)="emitDeleteClicked()"><i class="bi bi-trash3-fill"></i> Eliminar</button>
+        <div class="d-flex justify-content-between align-items-start gap-2 mb-2">
+            <h4 class="card-title mb-0">{{spot()?.name}}</h4>
+            @if(spot()?.validated) {
+            <span class="badge text-bg-success"><i class="bi bi-patch-check-fill"></i> Validado</span>
+            } @else {
+            <span class="badge text-bg-warning"><i class="bi bi-hourglass-split"></i> Pendiente</span>
+            }
+        </div>
+        <p class="text-secondary mb-2"><i class="bi bi-geo-alt-fill"></i> {{spot()?.zone?.name ?? 'Zona ' + spot()?.zone_id}}</p>
+        <p class="card-text mb-1"><i class="bi bi-layers-fill"></i> Fondo: {{spot()?.bottom_type}}</p>
+        <p class="card-text mb-1"><i class="bi bi-arrows-vertical"></i> Profundidad: {{spot()?.min_depth}} - {{spot()?.max_depth}} m</p>
+        <p class="card-text mb-1"><i class="bi bi-shield-check"></i> Legal: {{spot()?.legal_status}}</p>
+        <p class="card-text mb-1"><i class="bi bi-signpost-2-fill"></i> Acceso: {{spot()?.access_type}}</p>
+        @if(spot()?.species) {
+        <p class="card-text mb-1"><i class="bi bi-tsunami"></i> {{spot()?.species}}</p>
+        }
+        <div class="mt-2">
+            <button type="button" class="btn btn-sm btn-primary me-2" (click)="emitEditClicked()"><i class="bi bi-pencil-fill"></i> Editar</button>
+            <button type="button" class="btn btn-sm btn-danger" (click)="emitDeleteClicked()"><i class="bi bi-trash3-fill"></i> Eliminar</button>
+        </div>
     </div>
 </section>

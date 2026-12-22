@@ -1,11 +1,18 @@
-<h1>Spots</h1>
-<button type="button" class="btn btn-primary mb-3" (click)="openAddModal()">Añadir spot</button>
+<div class="page-header">
+    <h1><i class="bi bi-pin-map-fill"></i> Spots</h1>
+    <button type="button" class="btn btn-primary" (click)="openAddModal()"><i class="bi bi-plus-lg"></i> Añadir spot</button>
+</div>
+@if(errorMessage()) {
+<div class="alert alert-danger">{{errorMessage()}}</div>
+}
 
-<div class="row">
+<div class="row g-3">
     @for(spot of spotList(); track spot.id) {
-    <div class="col-md-3 mb-3">
+    <div class="col-md-6 col-xl-4">
         <app-spot-item-component [spot]="spot" (editClicked)="openEditModal($event)"
             (deleteClicked)="openDeleteModal($event)"></app-spot-item-component>
     </div>
+    } @empty {
+    <p class="text-secondary">No hay spots todavía.</p>
     }
 </div>

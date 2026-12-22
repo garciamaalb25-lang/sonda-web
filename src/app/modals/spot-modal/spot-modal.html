@@ -5,55 +5,64 @@
 <form [formGroup]="spotForm">
     <div class="modal-body">
         <div class="mb-3">
+            <label for="spot-zone_id" class="form-label">ID de zona</label>
+            <input type="number" class="form-control" id="spot-zone_id" formControlName="zone_id">
+        </div>
+        <div class="mb-3">
             <label for="spot-name" class="form-label">Nombre</label>
             <input type="text" class="form-control" id="spot-name" formControlName="name">
         </div>
         <div class="mb-3">
-            <label for="spot-zoneId" class="form-label">ID de zona</label>
-            <input type="number" class="form-control" id="spot-zoneId" formControlName="zoneId">
-        </div>
-        <div class="mb-3">
-            <label for="spot-zoneName" class="form-label">Zona</label>
-            <input type="text" class="form-control" id="spot-zoneName" formControlName="zoneName">
-        </div>
-        <div class="mb-3">
             <label for="spot-latitude" class="form-label">Latitud</label>
-            <input type="number" class="form-control" id="spot-latitude" formControlName="latitude">
+            <input type="number" step="0.0001" class="form-control" id="spot-latitude" formControlName="latitude">
         </div>
         <div class="mb-3">
             <label for="spot-longitude" class="form-label">Longitud</label>
-            <input type="number" class="form-control" id="spot-longitude" formControlName="longitude">
+            <input type="number" step="0.0001" class="form-control" id="spot-longitude" formControlName="longitude">
         </div>
         <div class="mb-3">
-            <label for="spot-bottomType" class="form-label">Tipo de fondo</label>
-            <select id="spot-bottomType" class="form-select" formControlName="bottomType">
-                <option value="" selected>-Selecciona uno-</option>
-                <option value="ROCA">ROCA</option>
-                <option value="ARENA">ARENA</option>
-                <option value="POSIDONIA">POSIDONIA</option>
-                <option value="MIXTO">MIXTO</option>
+            <label for="spot-bottom_type" class="form-label">Tipo de fondo</label>
+            <select id="spot-bottom_type" class="form-select" formControlName="bottom_type">
+                <option value="roca">roca</option>
+                <option value="arena">arena</option>
+                <option value="posidonia">posidonia</option>
+                <option value="mixto">mixto</option>
             </select>
         </div>
         <div class="mb-3">
-            <label for="spot-minDepth" class="form-label">Profundidad mínima (m)</label>
-            <input type="number" class="form-control" id="spot-minDepth" formControlName="minDepth">
+            <label for="spot-min_depth" class="form-label">Profundidad mínima (m)</label>
+            <input type="number" step="0.1" class="form-control" id="spot-min_depth" formControlName="min_depth">
         </div>
         <div class="mb-3">
-            <label for="spot-maxDepth" class="form-label">Profundidad máxima (m)</label>
-            <input type="number" class="form-control" id="spot-maxDepth" formControlName="maxDepth">
+            <label for="spot-max_depth" class="form-label">Profundidad máxima (m)</label>
+            <input type="number" step="0.1" class="form-control" id="spot-max_depth" formControlName="max_depth">
         </div>
         <div class="mb-3">
-            <label for="spot-legalStatus" class="form-label">Estado legal</label>
-            <select id="spot-legalStatus" class="form-select" formControlName="legalStatus">
-                <option value="" selected>-Selecciona uno-</option>
-                <option value="PERMITIDA">PERMITIDA</option>
-                <option value="RESERVA_PROTEGIDA">RESERVA_PROTEGIDA</option>
-                <option value="RESTRINGIDA">RESTRINGIDA</option>
+            <label for="spot-legal_status" class="form-label">Estado legal</label>
+            <select id="spot-legal_status" class="form-select" formControlName="legal_status">
+                <option value="permitido">permitido</option>
+                <option value="restringido">restringido</option>
+                <option value="prohibido">prohibido</option>
             </select>
+        </div>
+        <div class="mb-3">
+            <label for="spot-access_type" class="form-label">Acceso</label>
+            <select id="spot-access_type" class="form-select" formControlName="access_type">
+                <option value="orilla">orilla</option>
+                <option value="barco">barco</option>
+            </select>
+        </div>
+        <div class="mb-3">
+            <label for="spot-species" class="form-label">Especies</label>
+            <input type="text" class="form-control" id="spot-species" formControlName="species">
+        </div>
+        <div class="mb-3">
+            <label for="spot-description" class="form-label">Descripción</label>
+            <textarea class="form-control" rows="3" id="spot-description" formControlName="description"></textarea>
         </div>
         <div class="mb-3 form-check">
             <input type="checkbox" class="form-check-input" id="spot-validated" formControlName="validated">
-            <label class="form-check-label" for="spot-validated">Validado</label>
+            <label class="form-check-label" for="spot-validated">Validado por el administrador</label>
         </div>
     </div>
     <div class="modal-footer">

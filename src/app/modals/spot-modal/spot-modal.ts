@@ -15,15 +15,17 @@ export class SpotModal implements OnInit {
   spotSaved = output<Spot>();
 
   spotForm = new FormGroup({
+    zone_id: new FormControl(0),
     name: new FormControl(''),
-    zoneId: new FormControl(0),
-    zoneName: new FormControl(''),
     latitude: new FormControl(0),
     longitude: new FormControl(0),
-    bottomType: new FormControl(''),
-    minDepth: new FormControl(0),
-    maxDepth: new FormControl(0),
-    legalStatus: new FormControl(''),
+    bottom_type: new FormControl('roca'),
+    min_depth: new FormControl(0),
+    max_depth: new FormControl(0),
+    legal_status: new FormControl('permitido'),
+    access_type: new FormControl('orilla'),
+    species: new FormControl(''),
+    description: new FormControl(''),
     validated: new FormControl(false),
   });
 
