@@ -1,0 +1,71 @@
+<div class="page-header">
+    <h1><i class="bi bi-speedometer2"></i> Panel de SONDA</h1>
+</div>
+
+@if(errorMessage()) {
+<div class="alert alert-danger">{{errorMessage()}}</div>
+}
+
+<div class="row g-3 mb-4">
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <span class="stat-icon"><i class="bi bi-people-fill"></i></span>
+                <div class="stat-number">{{users().length}}</div>
+                <div class="stat-label">Usuarios</div>
+                <div class="stat-detail">{{admins()}} administradores</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <span class="stat-icon"><i class="bi bi-card-checklist"></i></span>
+                <div class="stat-number">{{validLicenses()}}</div>
+                <div class="stat-label">Licencias válidas</div>
+                <div class="stat-detail">de {{licenses().length}} registradas</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <span class="stat-icon"><i class="bi bi-geo-alt-fill"></i></span>
+                <div class="stat-number">{{zones().length}}</div>
+                <div class="stat-label">Zonas</div>
+                <div class="stat-detail">zonas de pesca</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-sm-6 col-xl-3">
+        <div class="card stat-card h-100">
+            <div class="card-body">
+                <span class="stat-icon"><i class="bi bi-cloud-sun-fill"></i></span>
+                <div class="stat-number">{{suitablePercent()}}%</div>
+                <div class="stat-label">Previsiones aptas</div>
+                <div class="progress mt-2" role="progressbar" aria-label="Previsiones aptas para pescar"
+                    [attr.aria-valuenow]="suitablePercent()" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar" [style.width.%]="suitablePercent()"></div>
+                </div>
+                <div class="stat-detail">{{suitableForecasts()}} de {{forecasts().length}}</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<h2 class="h5 mb-3">Gestionar</h2>
+<div class="row g-3">
+    @for(section of sections; track section.path) {
+    <div class="col-6 col-md-4 col-xl-3">
+        <a class="card section-card h-100 text-decoration-none" [routerLink]="section.path">
+            <div class="card-body d-flex align-items-center gap-3">
+                <span class="section-icon"><i class="bi" [class]="section.icon"></i></span>
+                <div>
+                    <div class="fw-semibold section-name">{{section.label}}</div>
+                    <small class="text-secondary">{{section.text}}</small>
+                </div>
+            </div>
+        </a>
+    </div>
+    }
+</div>

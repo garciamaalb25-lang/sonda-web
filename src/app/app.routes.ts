@@ -9,6 +9,7 @@ import { MeetupPage } from './pages/meetup-page/meetup-page';
 import { AdPage } from './pages/ad-page/ad-page';
 import { LoginPage } from './pages/login-page/login-page';
 import { authGuard } from './guards/auth.guard';
+import { DashboardPage } from './pages/dashboard-page/dashboard-page';
 import { NotFoundPage } from './pages/not-found-page/not-found-page';
 
 export const routes: Routes = [
@@ -21,6 +22,6 @@ export const routes: Routes = [
     {path: 'spots', canActivate: [authGuard], component: SpotPage},
     {path: 'meetups', canActivate: [authGuard], component: MeetupPage},
     {path: 'ads', canActivate: [authGuard], component: AdPage},
-    {path: '', pathMatch: 'full', redirectTo: '/users'},
+    {path: '', pathMatch: 'full', canActivate: [authGuard], component: DashboardPage},
     {path: '**', component: NotFoundPage},
 ];
