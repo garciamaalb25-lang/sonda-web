@@ -26,7 +26,10 @@ export class SeaReportPage implements OnInit {
 
   loadList() {
     this.seaReportService.getAll().subscribe({
-      next: (response) => this.seaReportList.set(response.data),
+      next: (response) => {
+        this.seaReportList.set(response.data);
+        this.errorMessage.set('');
+      },
       error: (error: HttpErrorResponse) => this.showError(error),
     });
   }
