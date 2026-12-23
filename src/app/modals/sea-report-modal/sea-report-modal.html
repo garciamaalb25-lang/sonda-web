@@ -5,12 +5,22 @@
 <form [formGroup]="seaReportForm">
     <div class="modal-body">
         <div class="mb-3">
-            <label for="sea-report-zone_id" class="form-label">ID de zona</label>
-            <input type="number" class="form-control" id="sea-report-zone_id" formControlName="zone_id">
+            <label for="sea-report-zone_id" class="form-label">Zona</label>
+            <select id="sea-report-zone_id" class="form-select" formControlName="zone_id">
+                <option [ngValue]="null" disabled>Elige una zona</option>
+                @for(zone of zones(); track zone.id) {
+                <option [ngValue]="zone.id">{{zone.name}} ({{zone.id}})</option>
+                }
+            </select>
         </div>
         <div class="mb-3">
-            <label for="sea-report-spot_id" class="form-label">ID de spot</label>
-            <input type="number" class="form-control" id="sea-report-spot_id" formControlName="spot_id">
+            <label for="sea-report-spot_id" class="form-label">Spot</label>
+            <select id="sea-report-spot_id" class="form-select" formControlName="spot_id">
+                <option [ngValue]="null" disabled>Elige un spot</option>
+                @for(spot of spots(); track spot.id) {
+                <option [ngValue]="spot.id">{{spot.name}} ({{spot.id}})</option>
+                }
+            </select>
         </div>
         <div class="mb-3">
             <label for="sea-report-date" class="form-label">Fecha</label>
@@ -48,6 +58,6 @@
     </div>
     <div class="modal-footer">
         <button type="button" class="btn btn-outline-secondary" (click)="activeModal.dismiss()">Cancelar</button>
-        <button type="button" class="btn btn-primary" (click)="formSubmit()">Guardar</button>
+        <button type="button" class="btn btn-primary" [disabled]="seaReportForm.invalid" (click)="formSubmit()">Guardar</button>
     </div>
 </form>

@@ -5,8 +5,13 @@
 <form [formGroup]="meetupForm">
     <div class="modal-body">
         <div class="mb-3">
-            <label for="meetup-spot_id" class="form-label">ID de spot</label>
-            <input type="number" class="form-control" id="meetup-spot_id" formControlName="spot_id">
+            <label for="meetup-spot_id" class="form-label">Spot</label>
+            <select id="meetup-spot_id" class="form-select" formControlName="spot_id">
+                <option [ngValue]="null" disabled>Elige un spot</option>
+                @for(spot of spots(); track spot.id) {
+                <option [ngValue]="spot.id">{{spot.name}} ({{spot.id}})</option>
+                }
+            </select>
         </div>
         <div class="mb-3">
             <label for="meetup-title" class="form-label">Título</label>
@@ -47,6 +52,6 @@
     </div>
     <div class="modal-footer">
         <button type="button" class="btn btn-outline-secondary" (click)="activeModal.dismiss()">Cancelar</button>
-        <button type="button" class="btn btn-primary" (click)="formSubmit()">Guardar</button>
+        <button type="button" class="btn btn-primary" [disabled]="meetupForm.invalid" (click)="formSubmit()">Guardar</button>
     </div>
 </form>

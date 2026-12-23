@@ -1,7 +1,11 @@
-import { Component, inject, Input, OnInit, output } from '@angular/core';
-import { FormControl, FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { Component, inject, Input, OnInit, output, signal } from '@angular/core';
+import { FormControl, FormGroup, ReactiveFormsModule, Validators } from '@angular/forms';
 import { NgbActiveModal } from '@ng-bootstrap/ng-bootstrap';
 import { SeaReport } from '../../interfaces/sea-report-list-response';
+import { Zone } from '../../interfaces/zone-list-response';
+import { ZoneService } from '../../services/zone-service';
+import { Spot } from '../../interfaces/spot-list-response';
+import { SpotService } from '../../services/spot-service';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -11,12 +15,16 @@ import { SeaReport } from '../../interfaces/sea-report-list-response';
 })
 export class SeaReportModal implements OnInit {
   activeModal = inject(NgbActiveModal);
+  private zoneService = inject(ZoneService);
+  private spotService = inject(SpotService);
   @Input() seaReport: SeaReport | undefined;
   seaReportSaved = output<SeaReport>();
+  zones = signal<Zone[]>([]);
+  spots = signal<Spot[]>([]);
 
   seaReportForm = new FormGroup({
-    zone_id: new FormControl(0),
-    spot_id: new FormControl(0),
+    zone_id: new FormControl<number | null>(null, Validators.required),
+    spot_id: new FormControl<number | null>(null, Validators.required),
     date: new FormControl(''),
     visibility: new FormControl(0),
     water_temperature: new FormControl(0),
@@ -26,6 +34,8 @@ export class SeaReportModal implements OnInit {
   });
 
   ngOnInit(): void {
+    this.zoneService.getAll().subscribe((response) => this.zones.set(response.data));
+    this.spotService.getAll().subscribe((response) => this.spots.set(response.data));
     if (this.seaReport) {
       this.seaReportForm.patchValue(this.seaReport);
       this.seaReportForm.patchValue({ date: this.seaReport.date.slice(0, 10) });

@@ -1,12 +1,17 @@
 <div class="modal-header">
-    <h4 class="modal-title">@if(license) { Editar licencia } @else { Nuevo licencia }</h4>
+    <h4 class="modal-title">@if(license) { Editar licencia } @else { Nueva licencia }</h4>
     <button type="button" class="btn-close" aria-label="Close" (click)="activeModal.dismiss()"></button>
 </div>
 <form [formGroup]="licenseForm">
     <div class="modal-body">
         <div class="mb-3">
-            <label for="license-user_id" class="form-label">ID de usuario</label>
-            <input type="number" class="form-control" id="license-user_id" formControlName="user_id">
+            <label for="license-user_id" class="form-label">Usuario</label>
+            <select id="license-user_id" class="form-select" formControlName="user_id">
+                <option [ngValue]="null" disabled>Elige un usuario</option>
+                @for(user of users(); track user.id) {
+                <option [ngValue]="user.id">{{user.name}} ({{user.id}})</option>
+                }
+            </select>
         </div>
         <div class="mb-3">
             <label for="license-number" class="form-label">Número</label>
@@ -35,6 +40,6 @@
     </div>
     <div class="modal-footer">
         <button type="button" class="btn btn-outline-secondary" (click)="activeModal.dismiss()">Cancelar</button>
-        <button type="button" class="btn btn-primary" (click)="formSubmit()">Guardar</button>
+        <button type="button" class="btn btn-primary" [disabled]="licenseForm.invalid" (click)="formSubmit()">Guardar</button>
     </div>
 </form>
